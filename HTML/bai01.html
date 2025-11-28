@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 01 - Todo Matrix</title>
+    <link rel="stylesheet" href="/TRINH-KIM-ANH_211A010112/CSS/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- CỘT TRÁI -->
+    <div class="left-info">
+        <img src="/TRINH-KIM-ANH_211A010112/IMAGE/avata.jpg" class="avatar" width="250" height="250">
+        <h2>TRỊNH KIM ANH</h2>
+        <p>MSSV: 211A010112</p>
+
+        <h3>Thêm Công Việc</h3>
+        <input type="text" id="taskName" placeholder="Tên công việc">
+        <select id="priority">
+            <option value="1">1 - Quan trọng & Khẩn cấp</option>
+            <option value="2">2 - Quan trọng - Không khẩn</option>
+            <option value="3">3 - Không quan trọng - Khẩn</option>
+            <option value="4">4 - Không quan trọng - Không khẩn</option>
+        </select>
+        <button onclick="addTask()">Thêm</button>
+    </div>
+
+    <!-- CỘT PHẢI - MA TRẬN -->
+    <div class="right-matrix">
+        <div class="box" id="p1">
+            <h3>Quan trọng & Khẩn cấp</h3>
+            <ul></ul>
+        </div>
+        <div class="box" id="p2">
+            <h3>Quan trọng - Không khẩn</h3>
+            <ul></ul>
+        </div>
+        <div class="box" id="p3">
+            <h3>Không quan trọng - Khẩn</h3>
+            <ul></ul>
+        </div>
+        <div class="box" id="p4">
+            <h3>Không quan trọng - Không khẩn</h3>
+            <ul></ul>
+        </div>
+    </div>
+
+</div>
+
+<script src="/JS/main.js"></script>
+</body>
+</html>

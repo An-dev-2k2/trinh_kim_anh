@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Chat Box</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0; height: 100vh;
+    display: flex; flex-direction: column;
+    background: #f0f0f0;
+  }
+  #chat-container {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background: white;
+  }
+  .message {
+    max-width: 70%;
+    margin: 8px;
+    padding: 12px 18px;
+    border-radius: 20px;
+    position: relative;
+    word-wrap: break-word;
+  }
+  .message.user {
+    background: #007bff;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 0;
+  }
+  .message.bot {
+    background: #e5e5ea;
+    color: black;
+    margin-right: auto;
+    border-bottom-left-radius: 0;
+  }
+  .timestamp {
+    font-size: 0.75em;
+    color: #555;
+    margin-top: 4px;
+    text-align: right;
+  }
+  #input-container {
+    display: flex;
+    padding: 10px;
+    background: #ddd;
+  }
+  #input-container input {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+  }
+  #input-container button {
+    margin-left: 10px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  #input-container button:disabled {
+    background: #a0cfff;
+    cursor: not-allowed;
+  }
+  /* Responsive */
+  @media (max-width: 600px) {
+    .message {
+      max-width: 90%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="chat-container"></div>
+
+<div id="input-container">
+  <input type="text" id="message-input" placeholder="Nhập tin nhắn..." autocomplete="off" />
+  <button id="send-btn" disabled>Gửi</button>
+</div>
+
+<script>
+  // Helper: escape HTML để chống XSS
+  function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Lấy tin nhắn từ localStorage hoặc tạo mảng rỗng
+  let messages = JSON.parse(localStorage.getItem('chat_messages')) || [];
+
+  const chatContainer = document.getElementById('chat-container');
+  const input = document.getElementById('message-input');
+  const sendBtn = document.getElementById('send-btn');
+
+  // Hiển thị tin nhắn
+  function renderMessages() {
+    chatContainer.innerHTML = '';
+    messages.forEach(msg => {
+      const div = document.createElement('div');
+      div.classList.add('message', msg.sender);
+      div.innerHTML = `
+        <div>${escapeHTML(msg.text)}</div>
+        <div class="timestamp">${new Date(msg.time).toLocaleTimeString()}</div>
+      `;
+      chatContainer.appendChild(div);
+    });
+    // Tự scroll xuống dưới cùng
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
+
+  // Thêm tin nhắn vào state và lưu localStorage
+  function addMessage(sender, text) {
+    const msg = {
+      sender,
+      text,
+      time: Date.now()
+    };
+    messages.push(msg);
+    localStorage.setItem('chat_messages', JSON.stringify(messages));
+    renderMessages();
+  }
+
+  // Xử lý gửi tin nhắn
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage('user', text);
+    input.value = '';
+    sendBtn.disabled = true;
+
+    // Bot trả lời giả lập sau 2s
+    setTimeout(() => {
+      addMessage('bot', `Bot reply: Tôi đã nhận được "${text}"`);
+    }, 2000);
+  }
+
+  // Sự kiện nút gửi
+  sendBtn.addEventListener('click', sendMessage);
+
+  // Bật/tắt nút gửi theo input
+  input.addEventListener('input', () => {
+    sendBtn.disabled = input.value.trim() === '';
+  });
+
+  // Gửi bằng Enter
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !sendBtn.disabled) {
+      sendMessage();
+    }
+  });
+
+  // Render lần đầu khi load trang
+  renderMessages();
+</script>
+
+</body>
+</html>

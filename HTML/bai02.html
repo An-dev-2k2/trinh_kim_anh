@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 02 - Game đoán số</title>
+    <link rel="stylesheet" href="/TRINH-KIM-ANH_211A010112/CSS/style.css">
+    <style>
+        .confetti {
+            width: 10px;
+            height: 10px;
+            background: gold;
+            position: absolute;
+            animation: fall 1s linear infinite;
+        }
+
+        @keyframes fall {
+            from { transform: translateY(0); }
+            to { transform: translateY(300px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="home-container">
+    <h1>Game đoán số 1–100</h1>
+
+    <input type="number" id="guess" placeholder="Nhập số bạn đoán">
+    <button onclick="check()">Đoán</button>
+
+    <h2 id="result"></h2>
+    <p>Số lần thử: <span id="count">0</span></p>
+</div>
+
+<script>
+let answer = Math.floor(Math.random()*100) + 1;
+let count = 0;
+
+function check() {
+    let g = parseInt(document.getElementById("guess").value);
+
+    if (isNaN(g) || g < 1 || g > 100) {
+        alert("Nhập số từ 1 đến 100!");
+        return;
+    }
+
+    count++;
+    document.getElementById("count").innerHTML = count;
+
+    if (g > answer) document.getElementById("result").innerHTML = "Quá cao!";
+    else if (g < answer) document.getElementById("result").innerHTML = "Quá thấp!";
+    else {
+        document.getElementById("result").innerHTML = "🎉 Chính xác!";
+
+        // Confetti
+        for (let i = 0; i < 30; i++) {
+            let c = document.createElement("div");
+            c.className = "confetti";
+            c.style.left = (Math.random()*300 + 50) + "px";
+            document.body.appendChild(c);
+        }
+    }
+}
+</script>
+
+</body>
+</html>

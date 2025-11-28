@@ -1,0 +1,229 @@
+/* ===========================
+   RESET
+=========================== */
+body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background: #ffe6f2; /* Hồng pastel */
+    color: #000875;
+}
+
+/* ===========================
+   LAYOUT CHUNG
+=========================== */
+.container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    padding: 20px;
+  
+}
+
+/* ===========================
+   CỘT TRÁI – THÔNG TIN
+=========================== */
+.left-info {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 134, 192, 0.3);
+    border: 2px solid #ffcce6;
+}
+
+.left-info h2 {
+    color: #ff66a3;
+}
+
+.left-info input,
+.left-info select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 15px;
+    border: 2px solid #ffb3d9;
+    outline: none;
+    background: #fff0f6;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.left-info input:focus,
+.left-info select:focus {
+    border-color: #ff66a3;
+    background: #ffe6f2;
+}
+
+.left-info button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background: #ff80bf;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(255, 80, 150, 0.3);
+    transition: 0.25s;
+}
+
+.left-info button:hover {
+    background: #ff4da6;
+    transform: translateY(-2px);
+}
+
+/* AVATAR */
+.avatar, .avatar-home {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ffb8dc;
+    box-shadow: 0 3px 10px rgba(255, 100, 150, 0.3);
+}
+
+/* ===========================
+   MA TRẬN TASK
+=========================== */
+.right-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.box {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    border: 2px solid #ffcce6;
+    min-height: 200px;
+    box-shadow: 0 4px 12px rgba(255, 130, 180, 0.2);
+    position: relative;
+}
+
+.box h3 {
+    text-align: center;
+    margin-top: 0;
+    color: #ff3385;
+}
+
+.box ul {
+    padding-left: 20px;
+}
+
+.box li {
+    padding: 5px 0;
+    font-size: 15px;
+}
+
+/* ===========================
+   TRANG CHỦ
+=========================== */
+.home-container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.btn {
+    display: block;
+    width: 230px;
+    padding: 12px;
+    background: #ff80bf;
+    color: white;
+    margin: 12px auto;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 16px;
+    transition: 0.25s;
+    box-shadow: 0 3px 10px rgba(255, 100, 150, 0.3);
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #ff4da6;
+    transform: translateY(-2px);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media(max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+body {
+    background-color: #ffe6f2;  /* Nền hồng nhạt dịu mắt */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #002366;             /* Màu chữ xanh đậm dễ đọc */
+    text-align: center;         /* Căn giữa toàn bộ nội dung */
+    padding: 50px 20px;
+}
+
+.avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ff69b4;  /* Viền hồng đậm (hot pink) */
+    box-shadow: 0 0 15px #ffb6c1; /* Bóng mờ hồng sáng */
+    margin: 0 auto 20px auto;   /* Căn giữa, cách dưới 20px */
+    display: block;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+p {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: #b30059;  /* Màu hồng đậm cho MSSV */
+}
+
+.button {
+    display: inline-block;
+    background-color: #ff69b4;  /* Màu hồng đậm */
+    color: white;
+    font-weight: 600;
+    padding: 12px 30px;
+    margin: 10px 0;
+    border-radius: 30px;
+    box-shadow: 0 6px 12px rgba(255, 105, 180, 0.6);
+    text-decoration: none;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.button:hover {
+    background-color: #e0559f; /* Hồng đậm hơn khi hover */
+    box-shadow: 0 8px 20px rgba(224, 85, 159, 0.8);
+}
+.button {
+    display: inline-block;
+    background: linear-gradient(45deg, #ff69b4, #ff1493);
+    color: white;
+    font-weight: 600;
+    padding: 12px 30px;
+    margin: 10px 0;
+    border-radius: 30px;
+    box-shadow: 0 6px 12px rgba(255, 105, 180, 0.6);
+    text-decoration: none;
+    transition: background-position 0.3s ease;
+    cursor: pointer;
+    font-size: 16px;
+    background-size: 200% 200%;
+    background-position: 0% 50%;
+}
+
+.button:hover {
+    background-position: 100% 50%;
+    box-shadow: 0 8px 20px rgba(224, 85, 159, 0.8);
+}
